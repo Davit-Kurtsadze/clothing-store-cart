@@ -1,0 +1,23 @@
+<div class="products-container">
+  <h2 class="page-title">Our Products</h2>
+
+  <div class="product-list">
+    <div class="product-card" *ngFor="let p of products">
+      <div class="badge-container">
+        <span *ngIf="p.is_new" class="badge new">NEW</span>
+        <span *ngIf="p.is_discounted" class="badge discount">{{ p.discount_percentage }}</span>
+      </div>
+
+      <img [src]="'img/' + p.image + '.png'" alt="{{ p.name }}" class="product-image" />
+      
+      <h3 class="product-name">{{ p.name }}</h3>
+
+      <div class="price-section">
+        <span class="price">{{ p.price }}</span>
+        <span *ngIf="p.original_price" class="old-price">{{ p.original_price }}</span>
+      </div>
+
+      <button class="add-btn" (click)="addToCart(p)">Add to Cart</button>
+    </div>
+  </div>
+</div>

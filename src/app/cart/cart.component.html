@@ -1,0 +1,50 @@
+<div class="cart-container">
+  <h2 class="page-title">Your Cart</h2>
+
+  <div *ngIf="cartService.getCartItems().length === 0" class="empty-cart">
+    <p>Your cart is empty</p>
+    <p>Add some products from the Products page!</p>
+  </div>
+
+  <div *ngIf="cartService.getCartItems().length > 0" class="cart-content">
+    <div class="cart-items">
+      <div *ngFor="let item of cartService.getCartItems()" class="cart-item">
+        <img [src]="'img/' + item.product.image + '.png'" [alt]="item.product.name" class="item-image" />
+        
+        <div class="item-details">
+          <h3 class="item-name">{{ item.product.name }}</h3>
+          <p class="item-price">{{ item.product.price }}</p>
+        </div>
+        
+        <div class="quantity-controls">
+          <button (click)="updateQuantity(item, item.quantity - 1)">-</button>
+          <span class="quantity">{{ item.quantity }}</span>
+          <button (click)="updateQuantity(item, item.quantity + 1)">+</button>
+        </div>
+        
+        <button class="remove-btn" (click)="removeItem(item.product.name)">Remove</button>
+      </div>
+    </div>
+
+    <div class="order-summary">
+      <h3>Order Summary</h3>
+      <div class="summary-line">
+        <span>Subtotal</span>
+        <span>${{ getSubtotal().toFixed(2) }}</span>
+      </div>
+      <div class="summary-line discount">
+        <span>Discount (-20%)</span>
+        <span>-${{ getDiscount().toFixed(2) }}</span>
+      </div>
+      <div class="summary-line">
+        <span>Delivery Fee</span>
+        <span>${{ getDeliveryFee().toFixed(2) }}</span>
+      </div>
+      <div class="summary-line total">
+        <span>Total</span>
+        <span>${{ getFinalTotal().toFixed(2) }}</span>
+      </div>
+      <button class="checkout-btn">Go to Checkout →</button>
+    </div>
+  </div>
+</div>  
